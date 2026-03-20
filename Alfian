@@ -1,0 +1,83 @@
+--[[
+    GEMINIXD: GHOST CLICKER v11.0 (THE LAST STAND)
+    Persona: The Infiltrator 💀👻
+    Target: Escape Tsunami (Anti-Detection Dupe)
+--]]
+
+local CoreGui = game:GetService("CoreGui")
+local UIS = game:GetService("UserInputService")
+local lp = game:GetService("Players").LocalPlayer
+
+-- [1] GUI SETUP
+if CoreGui:FindFirstChild("Alfian_V11") then CoreGui.Alfian_V11:Destroy() end
+local MainSC = Instance.new("ScreenGui", CoreGui)
+MainSC.Name = "Alfian_V11"
+
+local AlfBtn = Instance.new("TextButton", MainSC)
+AlfBtn.Size = UDim2.new(0, 70, 0, 70)
+AlfBtn.Position = UDim2.new(0, 50, 0.5, -35)
+AlfBtn.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+AlfBtn.Text = "Alfian V11"
+AlfBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+AlfBtn.Font = Enum.Font.GothamBold
+Instance.new("UICorner", AlfBtn).CornerRadius = UDim.new(1, 0)
+Instance.new("UIStroke", AlfBtn).Color = Color3.fromRGB(255, 0, 0)
+
+local MainFrame = Instance.new("Frame", MainSC)
+MainFrame.Size = UDim2.new(0, 260, 0, 180)
+MainFrame.Position = UDim2.new(0.5, -130, 0.5, -90)
+MainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+MainFrame.Visible = false
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 15)
+Instance.new("UIStroke", MainFrame).Color = Color3.fromRGB(255, 0, 0)
+
+AlfBtn.MouseButton1Click:Connect(function() MainFrame.Visible = not MainFrame.Visible end)
+
+-- [2] THE HUMANIZED CLICKER ENGINE
+local active = false
+local function AddB(txt, y, cb)
+    local b = Instance.new("TextButton", MainFrame)
+    b.Size = UDim2.new(1, -20, 0, 50)
+    b.Position = UDim2.new(0, 10, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+    b.Text = txt
+    b.TextColor3 = Color3.fromRGB(255, 255, 255)
+    b.Font = Enum.Font.GothamBold
+    Instance.new("UICorner", b)
+    b.MouseButton1Click:Connect(function() cb(b) end)
+end
+
+AddB("🧠 START GHOST DUPE", 60, function(btn)
+    active = not active
+    btn.Text = active and "🌀 DUPING... (HUMANIZED)" or "🧠 START GHOST DUPE"
+    btn.BackgroundColor3 = active and Color3.fromRGB(0, 150, 0) or Color3.fromRGB(25, 25, 25)
+    
+    spawn(function()
+        while active do
+            pcall(function()
+                -- 1. AUTO EQUIP (Biar barang selalu di tangan)
+                local backpack = lp.Backpack
+                local tool = backpack:FindFirstChild("Pipi Kiwi") or backpack:FindFirstChildOfClass("Tool")
+                if tool and not lp.Character:FindFirstChild(tool.Name) then
+                    lp.Character.Humanoid:EquipTool(tool)
+                end
+                
+                -- 2. CLICK DETECTION (Cari ProximityPrompt tombol putih itu)
+                for _, v in pairs(workspace:GetDescendants()) do
+                    if v:IsA("ProximityPrompt") then
+                        -- Hanya klik kalau lo deket banget (biar gak kena kick server)
+                        if lp:DistanceFromCharacter(v.Parent.Position) < 15 then
+                            -- Simulasi ngetap tombol putih "Tempatkan"
+                            v:InputHoldBegin()
+                            task.wait(0.05) -- Beri waktu sedikit biar server nerima datanya
+                            v:InputHoldEnd()
+                        end
+                    end
+                end
+            end)
+            task.wait(0.15) -- Jeda yang "Aman" dari deteksi spam server
+        end
+    end)
+end)
+
+print(" [❗] V11 GHOST CLICKER READY. BERDIRI DI DEPAN TEMPAT NARUH! 😈⚡ ")
